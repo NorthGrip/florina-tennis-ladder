@@ -1157,8 +1157,11 @@ async function showMyAvailabilityButton(){
   const container = document.getElementById("leaderboard");
   if(!container) return;
 
-  const control = document.createElement("div");
-  control.id = "my-availability-control";
+const oldControl = document.getElementById("my-availability-control");
+if(oldControl) oldControl.remove();
+
+const control = document.createElement("div");
+control.id = "my-availability-control";
   control.className = "player";
   control.style.textAlign = "center";
   control.style.padding = "18px";

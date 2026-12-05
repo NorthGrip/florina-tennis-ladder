@@ -1304,26 +1304,28 @@ async function loadScheduledMatches(){
       return;
     }
 
-    list.innerHTML = data.map(match => `
-      <div class="pending-item">
-        <strong>
-          ${escapeHTML(match.challenger_name || "Παίκτης")}
-          – 
-          ${escapeHTML(match.opponent_name || "Παίκτης")}
-        </strong>
-        <div class="small">
-          ${new Date(match.scheduled_at).toLocaleString("el-GR",{
-            dateStyle:"long",
-            timeStyle:"short"
-          })}
-        </div>
-      </div>
-    `).join("");
+   list.innerHTML = data.map(match => `
+  <div class="pending-item">
+    <strong>
+      ${escapeHTML(match.challenger_name || "Παίκτης")}
+      –
+      ${escapeHTML(match.opponent_name || "Παίκτης")}
+    </strong>
+    <div class="small">
+      ${match.scheduled_at
+        ? new Date(match.scheduled_at).toLocaleString("el-GR", {
+            dateStyle: "long",
+            timeStyle: "short"
+          })
+        : "Δεν έχει οριστεί ημερομηνία και ώρα αγώνα."}
+    </div>
+  </div>
+`).join("");
 
-  }catch(error){
-    console.error("Σφάλμα προγραμματισμένων αγώνων:",error);
-    list.textContent = "Δεν ήταν δυνατή η φόρτωση των προγραμματισμένων αγώνων.";
-  }
+}catch(error){
+  console.error("Σφάλμα προγραμματισμένων αγώνων:", error);
+  list.textContent = "Δεν ήταν δυνατή η φόρτωση των προγραμματισμένων αγώνων.";
+}
 }
 async function updateMyAvailability(isAvailable) {
   const { data, error } = await supabaseClient.rpc(

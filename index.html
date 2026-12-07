@@ -1438,11 +1438,19 @@ async function loadPendingResults(){
         button.disabled = false;
         return;
       }
-const approvedMatch = matches.find(
-  m => m.id === button.dataset.matchId
-);
-console.log("MATCH ID ΚΟΥΜΠΙΟΥ:", button.dataset.matchId);
-console.log("APPROVED MATCH:", approvedMatch);
+
+const { data: approvedMatch, error: approvedMatchError } =
+  await supabaseClient
+    .from("matches")
+    .select("winner_id, loser_id, score")
+    .eq("id", button.dataset.matchId)
+    .eq("status", "approved")
+    .maybeSingle();
+
+if(approvedMatchError){
+  console.error("Σφάλμα ανάκτησης αγώνα:", approvedMatchError);
+}
+
 if(approvedMatch){
   const announcement =
     `🏆 Αποτέλεσμα αγώνα: ${playerName(approvedMatch.winner_id)} νίκησε τον ${playerName(approvedMatch.loser_id)} με σκορ ${approvedMatch.score || "Χωρίς σκορ"}!`;

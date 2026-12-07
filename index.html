@@ -1441,7 +1441,8 @@ async function loadPendingResults(){
 const approvedMatch = matches.find(
   m => m.id === button.dataset.matchId
 );
-
+console.log("MATCH ID ΚΟΥΜΠΙΟΥ:", button.dataset.matchId);
+console.log("APPROVED MATCH:", approvedMatch);
 if(approvedMatch){
   const announcement =
     `🏆 Αποτέλεσμα αγώνα: ${playerName(approvedMatch.winner_id)} νίκησε τον ${playerName(approvedMatch.loser_id)} με σκορ ${approvedMatch.score || "Χωρίς σκορ"}!`;

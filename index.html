@@ -860,7 +860,15 @@ let supabaseClient = null;
 let players = [];
 let currentUser = null;
 let currentProfile = null;
-
+function escapeHTML(value) {
+  return String(value ?? "").replace(/[&<>"']/g, char => ({
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    '"': "&quot;",
+    "'": "&#039;"
+  }[char]));
+}
 function showTab(id, button, addToHistory = true) {
   ["ranking", "challenges", "players", "rules", "hall-of-fame", "chat"].forEach(tabId => {
     const tab = document.getElementById(tabId);

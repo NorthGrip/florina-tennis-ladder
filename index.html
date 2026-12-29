@@ -890,7 +890,11 @@ function showTab(id, button, addToHistory = true) {
 
 history.replaceState({ tab: "ranking" }, "", location.pathname + location.search);
 
-window.addEventListener("popstate", event => {
+window.adwindow.addEventListener("popstate", () => {
+  history.pushState({ tab: "ranking" }, "", location.pathname + location.search);
+  showTab("ranking", document.querySelector('button[data-tab="ranking"]'), false);
+});
+  dEventListener("popstate", event => {
   const id = event.state?.tab || "ranking";
   const button = document.querySelector(`nav button[data-tab="${id}"]`);
   showTab(id, button, false);

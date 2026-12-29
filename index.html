@@ -861,25 +861,32 @@ let players = [];
 let currentUser = null;
 let currentProfile = null;
 
-function showTab(id,button){
- ["ranking","challenges","players","rules","hall-of-fame"].forEach(tabId=>{
-    document.getElementById(tabId).classList.toggle("hidden",tabId!==id);
+function showTab(id, button, addToHistory = true) {
+  ["ranking", "challenges", "players", "rules", "hall-of-fame", "chat"].forEach(tabId => {
+    const tab = document.getElementById(tabId);
+    if (tab) tab.classList.toggle("hidden", tabId !== id);
   });
 
-  document.querySelectorAll("nav button").forEach(btn=>btn.classList.remove("active"));
+  document.querySelectorAll("nav button").forEach(btn => btn.classList.remove("active"));
 
-  if(button) button.classList.add("active");
-  if(id === "chat"){
-  loadChatMessages();
+  if (button) button.classList.add("active");
+
+  if (addToHistory) {
+    history.pushState({ tab: id }, "", "#" + id);
+  }
+
+  if (id === "chat") {
+    loadChatMessages();
+  }
 }
-}
-function escapeHTML(value){return String(value??"").replace(/[&<>"']/g,char=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"}[char]));}
-function setAuthMessage(message,isError=false){
-  const el=document.getElementById("auth-message");el.textContent=message;el.classList.toggle("error",isError);el.classList.toggle("notice",!!message);
-}
 
+history.replaceState({ tab: "ranking" }, "", location.pathname + location.search);
 
-
+window.addEventListener("popstate", event => {
+  const id = event.state?.tab || "ranking";
+  const button = document.querySelector(`nav button[data-tab="${id}"]`);
+  showTab(id, button, false);
+});
   
   async function openPlayerHistory(playerId){
 

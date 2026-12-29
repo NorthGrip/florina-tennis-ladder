@@ -887,19 +887,12 @@ function showTab(id, button, addToHistory = true) {
     loadChatMessages();
   }
 }
-
 history.replaceState({ tab: "ranking" }, "", location.pathname + location.search);
 
-window.adwindow.addEventListener("popstate", () => {
+window.addEventListener("popstate", () => {
   history.pushState({ tab: "ranking" }, "", location.pathname + location.search);
   showTab("ranking", document.querySelector('button[data-tab="ranking"]'), false);
 });
-  dEventListener("popstate", event => {
-  const id = event.state?.tab || "ranking";
-  const button = document.querySelector(`nav button[data-tab="${id}"]`);
-  showTab(id, button, false);
-});
-  
   async function openPlayerHistory(playerId){
 
   const popup = window.open(

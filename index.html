@@ -869,7 +869,14 @@ function escapeHTML(value) {
     "'": "&#039;"
   }[char]));
 }
-function showTab(id, button, addToHistory = true) {
+function setAuthMessage(message, isError = false) {
+  const el = document.getElementById("auth-message");
+  if (!el) return;
+  el.textContent = message;
+  el.classList.toggle("error", isError);
+  el.classList.toggle("notice", !!message);
+}
+  function showTab(id, button, addToHistory = true) {
   ["ranking", "challenges", "players", "rules", "hall-of-fame", "chat"].forEach(tabId => {
     const tab = document.getElementById(tabId);
     if (tab) tab.classList.toggle("hidden", tabId !== id);

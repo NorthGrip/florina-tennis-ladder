@@ -1048,13 +1048,20 @@ background:${isMyChallenge ? '#2196f3' : '#e53935'};       margin-left:8px;
   : "";
 
             return `
-              <p>
-                ${new Date(m.played_at).toLocaleDateString("el-GR")} —
-                ${escapeHTML(opponent?.name || "Άγνωστος παίκτης")} —
-                ${escapeHTML(m.score || "Χωρίς σκορ")} —
-          ${result} ${challengeMark}            
-          </p>
-            `;
+  <div style="padding:10px 0; border-bottom:1px solid #ddd;">
+    <div style="font-size:13px; color:#888;">
+      ${new Date(m.played_at).toLocaleDateString("el-GR")}
+    </div>
+
+    <div style="font-weight:600; margin-top:4px;">
+      ${escapeHTML(opponent?.name || "Άγνωστος παίκτης")} ${challengeMark}
+    </div>
+
+    <div style="margin-top:4px;">
+      ${escapeHTML(m.score || "Χωρίς σκορ")} — ${result}
+    </div>
+  </div>
+`;
           }).join("")
         : "<p>Δεν υπάρχουν καταχωρημένοι αγώνες.</p>";
 
